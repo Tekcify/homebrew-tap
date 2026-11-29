@@ -1,6 +1,6 @@
 cask "hushboard" do
-  version "1.0.0"
-  sha256 "5df173a3cb6f10759c1b042c450ce078c5f8fde0affd5784f33caea0b97e920d"
+  version "1.1.0"
+  sha256 "8b07b98393f4755cbf55d53e6611209df42cb541b78cc242ee2a22efc6e17981"
 
   url "https://cdn.tekcify.com/hushboard/#{version}/Hushboard_#{version}_universal.dmg",
       verified: "cdn.tekcify.com/hushboard/"

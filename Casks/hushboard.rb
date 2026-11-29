@@ -2,14 +2,18 @@ cask "hushboard" do
   version "1.0.0"
   sha256 "5df173a3cb6f10759c1b042c450ce078c5f8fde0affd5784f33caea0b97e920d"
 
-  url "https://github.com/tekcify/hushboard/releases/download/v#{version}/Hushboard_#{version}_universal.dmg"
+  url "https://cdn.tekcify.com/hushboard/#{version}/Hushboard_#{version}_universal.dmg",
+      verified: "cdn.tekcify.com/hushboard/"
   name "Hushboard"
   desc "Lock the keyboard while you clean it"
   homepage "https://github.com/tekcify/hushboard"
 
   livecheck do
-    url :url
-    strategy :github_latest
+    url "https://cdn.tekcify.com/hushboard/latest.json"
+    strategy :json do |json|
+      version = json["version"]
+      version unless version&.include?("-")
+    end
   end
 
   auto_updates true
